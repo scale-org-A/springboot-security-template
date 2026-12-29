@@ -1,0 +1,80 @@
+
+security:
+  permit-all: # 权限访问白名单
+    - "/login"
+    - "/security-auth/**"
+    - "/css/**"
+    - "/js/**"
+    - "/user/register"
+    - "/auth/register"
+    - "/doc.html"
+    - "/swagger-ui.html"
+    - "/swagger-ui/**"
+    - "/swagger-resources/**"
+    - "/v2/api-docs"
+    - "/v2/api-docs/**"
+    - "/v3/api-docs"
+    - "/v3/api-docs/**"
+    - "/webjars/**"
+    - "/api/service-token/issue"
+  role-based: # 需要权限名单
+    - pattern: "/admin/**"
+      role: ADMIN
+    - pattern: "/manager/**"
+      role: MANAGER
+  endpoint-rbac:
+    strict-unbound-permission-deny: false # 严格模式：已扫描且require_auth=1但未绑定权限时拒绝
+  threat-detection:
+    enabled: true
+    monitor-unknown-endpoints: true
+    trust-forward-headers: true
+    capture-body-sample: true
+    max-inspect-body-bytes: 4096
+    global-window-ms: 10000
+    global-window-limit: 300
+    endpoint-window-ms: 10000
+    endpoint-window-limit: 120
+    auto-block-seconds: 600
+    auto-block-multiplier: 3
+    auth-feedback-window-ms: 60000
+    auth401-feedback-threshold: 8
+    auth403-feedback-threshold: 5
+    auth403-auto-block-threshold: 12
+    event-queue-capacity: 4096
+    blacklist-queue-capacity: 1024
+    device-risk-enabled: true
+    device-risk-captcha-score-threshold: 45
+    device-risk-block-score-threshold: 90
+    device-risk-new-device-score: 8
+    device-risk-ip-drift-score: 24
+    device-risk-ua-drift-score: 24
+    device-risk-multi-account-score: 32
+    device-risk-failure-penalty: 8
+    device-risk-account-switch-window-ms: 900000
+    device-risk-account-switch-threshold: 2
+  audit:
+    enabled: true
+    retention-days: 90
+    max-rows-per-table: 20000000
+    queue-capacity: 4096
+
+jwt:
+  secret-key: nangtongcourtjj1001001
+  ttl: 28800000
+  head-name: Authorization
+  head-base: "Bearer "
+
+mybatis:
+  type-handlers-package: com.ssy.handler #集合类型转换
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+    plugins:
+      - com.ssy.mybatis.SnowflakeIdInterceptor #拦截器自动生成雪花id
+
+
+api:
+  scan:
+    enabled: true
+    debug-log: false

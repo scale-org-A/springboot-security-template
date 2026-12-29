@@ -1,0 +1,16 @@
+sbt:
+  datasource:
+    host: 47.101.128.4
+    port: 3380
+    database: doc
+    username: root
+    password: dL0hT8iQ9n
+
+
+  redis:
+    host: localhost
+    port: 6379
+    password: 123456
+    database: 0
+
+
